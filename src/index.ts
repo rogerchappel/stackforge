@@ -69,6 +69,26 @@ type TaskbriefPlan = {
 };
 
 const templateScaffolds: Record<TemplateKey, TemplateScaffold> = {
+  'agent-skill': {
+    key: 'agent-skill',
+    files: [
+      { source: 'templates/agent-skill/SKILL.md', destination: 'SKILL.md' },
+      { source: 'templates/agent-skill/README.md', destination: 'README.md' },
+      { source: 'templates/agent-skill/scripts/example.py', destination: 'scripts/example.py' },
+      { source: 'templates/agent-skill/scripts/validate.sh', destination: 'scripts/validate.sh' },
+      { source: 'templates/agent-skill/tests/test_example.py', destination: 'tests/test_example.py' },
+      { source: 'templates/agent-skill/ci.yml', destination: '.github/workflows/ci.yml' },
+      { source: 'templates/github/pull_request_template.md', destination: '.github/pull_request_template.md' },
+      { source: 'templates/contributors/CONTRIBUTING.template.md', destination: 'CONTRIBUTING.md' },
+      { source: 'templates/contributors/CODE_OF_CONDUCT.template.md', destination: 'CODE_OF_CONDUCT.md' },
+      { source: 'templates/license/LICENSE.MIT.template', destination: 'LICENSE' },
+      { source: 'templates/security/SECURITY.template.md', destination: 'SECURITY.md' },
+      { source: 'templates/release/CHANGELOG.template.md', destination: 'CHANGELOG.md' },
+      { source: 'templates/release/ROADMAP.template.md', destination: 'ROADMAP.md' },
+      { source: 'templates/agents/AGENTS.template.md', destination: 'AGENTS.md' },
+      { destination: '.gitignore', content: '__pycache__/\n.DS_Store\n' }
+    ]
+  },
   'next-app': {
     key: 'next-app',
     files: [
@@ -144,7 +164,7 @@ program
 program
   .command('init')
   .description('Create a new project from a StackForge template.')
-  .argument('<template>', 'Template key, e.g. oss-cli, next-app, python-api', parseTemplateKey)
+  .argument('<template>', 'Template key, e.g. oss-cli, agent-skill, next-app, python-api', parseTemplateKey)
   .argument('[name]', 'Project directory/name')
   .option('--dry-run', 'Print planned actions without writing files')
   .option('-f, --force', 'Overwrite existing files')

@@ -1,8 +1,8 @@
-export const TEMPLATE_KEYS = ['next-app', 'oss-cli', 'python-api'] as const;
+export const TEMPLATE_KEYS = ['agent-skill', 'next-app', 'oss-cli', 'python-api'] as const;
 
 export type TemplateKey = typeof TEMPLATE_KEYS[number];
 
-export type TemplateCategory = 'app' | 'api' | 'cli';
+export type TemplateCategory = 'app' | 'api' | 'cli' | 'skill';
 
 export interface TemplateDefinition {
   key: TemplateKey;
@@ -12,6 +12,12 @@ export interface TemplateDefinition {
 }
 
 export const TEMPLATE_REGISTRY: Record<TemplateKey, TemplateDefinition> = {
+  'agent-skill': {
+    key: 'agent-skill',
+    name: 'Agent Skill',
+    description: 'Agent skill with SKILL.md, Python scripts, and tests',
+    category: 'skill'
+  },
   'next-app': {
     key: 'next-app',
     name: 'Next.js App',
