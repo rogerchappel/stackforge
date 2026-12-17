@@ -75,6 +75,7 @@ StackForge is local-first and review-friendly:
 ## Initial templates
 
 - `oss-cli`: TypeScript CLI package
+- `agent-skill`: agent skill with `SKILL.md`, Python scripts, and tests
 - `next-app`: Next.js application
 - `python-api`: Python API service
 

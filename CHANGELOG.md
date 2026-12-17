@@ -9,6 +9,8 @@ format and uses semantic versioning when versioned releases are published.
 
 ### Added
 
+- `agent-skill` template for agent skill repositories, with `SKILL.md` frontmatter
+  validation and no npm files.
 - Initial release planning, roadmap, and release-process documentation.
 - Template validation script and documentation for local repository hygiene
   checks.
