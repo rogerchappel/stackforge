@@ -173,6 +173,21 @@ fi
 grep -q "Refusing to overwrite" overwrite.err
 
 node "$repo_root/dist/index.js" init oss-cli smoke-app --force > force.json
+node "$repo_root/dist/index.js" init agent-skill 'My Skill' --var PROJECT_DESCRIPTION='Does one thing: well.' > skill.json
+grep -qx 'name: my-skill' 'My Skill/SKILL.md'
+grep -q 'Does one thing: well.' 'My Skill/SKILL.md'
+test -f 'My Skill/.github/workflows/ci.yml'
+test -f 'My Skill/.gitignore'
+[ ! -e 'My Skill/package.json' ] || { echo "agent-skill scaffold should not include npm files" >&2; exit 1; }
+bash 'My Skill/scripts/validate.sh' > skill-validate.log
+grep -q 'PASS: SKILL.md frontmatter' skill-validate.log
+grep -q 'PASS: tests' skill-validate.log
+printf '# No frontmatter\n' > 'My Skill/SKILL.md'
+if bash 'My Skill/scripts/validate.sh' > skill-invalid.log 2>&1; then
+  echo "agent-skill validation accepted a SKILL.md without frontmatter" >&2
+  exit 1
+fi
+grep -q 'must start with frontmatter' skill-invalid.log
 node "$repo_root/dist/index.js" init python-api py-api > py.json
 test -f py-api/src/py_api/main.py
 node "$repo_root/dist/index.js" init python-api 'My API' > python-spaced.json
