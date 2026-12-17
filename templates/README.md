@@ -23,6 +23,7 @@ For a practical setup flow, see
 
 ## Directory Map
 
+- `agent-skill/`: agent skill starter with `SKILL.md`, an example script, tests, and CI.
 - `agents/`: agent operating instruction templates.
 - `branchbrief/`: branchbrief usage notes for generated repositories.
 - `cloudflare-pages/`: optional Cloudflare Pages deployment templates.
