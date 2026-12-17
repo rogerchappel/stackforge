@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { listTemplates, TEMPLATE_KEYS, TEMPLATE_REGISTRY } from '../dist/templates.js';
 
-const expectedKeys = ['next-app', 'oss-cli', 'python-api'];
+const expectedKeys = ['agent-skill', 'next-app', 'oss-cli', 'python-api'];
 const keys = [...TEMPLATE_KEYS];
 
 if (JSON.stringify(keys) !== JSON.stringify(expectedKeys)) {
